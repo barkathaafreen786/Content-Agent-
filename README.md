@@ -1,10 +1,10 @@
-# 🎓 Gen Academy Content Agent
+# Gen Academy Content Agent
 
 > A multi-model AI marketing copy generator powered by **LangGraph**, **Groq**, and **Google Gemini** — built for the Gen Academy course platform.
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ![Gen Academy Content Agent Architecture](architecture.png)
 
@@ -12,18 +12,18 @@ The agent runs a **stateful LangGraph pipeline** that fans out parallel product 
 
 ---
 
-## ✨ Features
+##  Features
 
-- 🔀 **Parallel LangGraph pipeline** — all courses processed simultaneously via `fan_out`
-- 🤖 **5 selectable writer models** — Gemini 2.0 Flash, Gemini 2.5 Flash, Llama 3.3 70B, Llama 3 8B, Mixtral 8x7B
-- 🦙 **Groq-powered Llama critic** — scores every draft 1–10 with specific concerns
-- 📊 **EVAL dashboard** — automated rule-based checks (word counts, price factuality, CTA presence, exclamation marks)
-- 📥 **Multi-format downloads** — per-course Markdown, full JSON, campaign report
-- 🌐 **Dark-mode glassmorphic UI** — live Flask web dashboard
+-  **Parallel LangGraph pipeline** — all courses processed simultaneously via `fan_out`
+-  **5 selectable writer models** — Gemini 2.0 Flash, Gemini 2.5 Flash, Llama 3.3 70B, Llama 3 8B, Mixtral 8x7B
+-  **Groq-powered Llama critic** — scores every draft 1–10 with specific concerns
+-  **EVAL dashboard** — automated rule-based checks (word counts, price factuality, CTA presence, exclamation marks)
+-  **Multi-format downloads** — per-course Markdown, full JSON, campaign report
+-  **Dark-mode glassmorphic UI** — live Flask web dashboard
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ca/
@@ -40,19 +40,19 @@ ca/
 
 ---
 
-## 🤖 Writer Models
+## Writer Models
 
 | Model | Provider | Best For |
 |-------|----------|----------|
-| Gemini 2.0 Flash ⚡ | Google | Fast, high quality |
-| Gemini 2.5 Flash 🧠 | Google | Most capable |
-| **Llama 3.3 70B 🦙** | Groq | **Recommended — reliable, free, no 503s** |
-| Llama 3 8B 🚀 | Groq | Fastest generation |
-| Mixtral 8x7B 🎯 | Groq | Balanced quality/speed |
+| Gemini 2.0 Flash  | Google | Fast, high quality |
+| Gemini 2.5 Flash  | Google | Most capable |
+| **Llama 3.3 70B | Groq | **Recommended — reliable, free, no 503s** |
+| Llama 3 8B  | Groq | Fastest generation |
+| Mixtral 8x7B  | Groq | Balanced quality/speed |
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### 1. Clone the repo
 ```bash
@@ -79,7 +79,7 @@ GOOGLE_API_KEY=your_google_api_key_here
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-> 🔑 Get your free keys:
+> Get your free keys:
 > - Google: https://aistudio.google.com/apikey
 > - Groq: https://console.groq.com/keys
 
@@ -92,7 +92,7 @@ Open **http://127.0.0.1:5000** in your browser.
 
 ---
 
-## 🧪 EVAL Checks
+##  EVAL Checks
 
 Every generated campaign is automatically evaluated against:
 
@@ -109,7 +109,7 @@ Every generated campaign is automatically evaluated against:
 
 ---
 
-## 🛠️ API Endpoints
+##  API Endpoints
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -122,7 +122,7 @@ Every generated campaign is automatically evaluated against:
 
 ---
 
-## 🏛️ LangGraph Pipeline
+##  LangGraph Pipeline
 
 ```
 CampaignState
@@ -138,6 +138,6 @@ CampaignState
 
 ---
 
-## 📄 License
+## License
 
 MIT
