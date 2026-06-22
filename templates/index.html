@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen Academy Content Agent</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0c16;
+            --bg-secondary: #111424;
+            --bg-glass: rgba(17, 20, 36, 0.75);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-primary: #4f46e5; /* Indigo */
+            --accent-secondary: #06b6d4; /* Cyan */
+            --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        header {
+            padding: 1.5rem 3rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 2.75rem;
+            height: 2.75rem;
+            background: var(--accent-gradient);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.35rem;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-container {
+            max-width: 1440px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            header {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Glassmorphic Card */
+        .glass-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-premium);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-secondary);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Product Checkboxes */
+        .product-checkbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-checkbox-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .product-checkbox-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        .product-checkbox-card.selected {
+            background: rgba(79, 70, 229, 0.08);
+            border-color: var(--accent-primary);
+        }
+
+        .product-checkbox-card input[type="checkbox"] {
+            margin-top: 0.2rem;
+            accent-color: var(--accent-primary);
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+
+        .product-checkbox-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .product-price {
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+            font-weight: 500;
+            margin-top: 0.1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            padding: 0.875rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--text-muted);
+            transform: translateY(-2px);
+        }
+
+        /* Alert Banner */
+        .alert-banner {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success-color);
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .alert-icon {
+            color: var(--success-color);
+            font-size: 1.25rem;
+        }
+
+        .alert-text {
+            font-size: 0.9rem;
+            color: #d1fae5;
+            font-weight: 500;
+        }
+
+        /* Results & Layout */
+        .results-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .product-results-card {
+            border: 1px solid var(--border-color);
+            background: var(--bg-glass);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .product-results-header {
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .product-result-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .score-badge {
+            background: rgba(79, 70, 229, 0.15);
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            color: #c7d2fe;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .concern-text {
+            font-size: 0.85rem;
+            color: var(--warning-color);
+            background: rgba(245, 158, 11, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            border-left: 3px solid var(--warning-color);
+        }
+
+        /* EVAL Dashboard Panel */
+        .eval-dashboard {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border: 1px solid rgba(79, 70, 229, 0.25);
+            border-radius: 1.25rem;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-premium);
+        }
+
+        @media (max-width: 768px) {
+            .eval-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .eval-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .eval-stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        .eval-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* EVAL Checks List Drawer */
+        .eval-checks-container {
+            grid-column: 1 / -1;
+            margin-top: 0.5rem;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .eval-check-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.9rem;
+        }
+
+        .eval-check-item:last-child {
+            border-bottom: none;
+        }
+
+        .eval-check-status {
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-passed {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-failed {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* Architecture Panel Toggle style */
+        .architecture-panel {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .architecture-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .architecture-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .architecture-body {
+            margin-top: 1.5rem;
+            text-align: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .architecture-image {
+            max-width: 100%;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            background: #0f111a;
+        }
+
+        .architecture-caption {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+            font-style: italic;
+        }
+
+        /* Tabs styling */
+        .tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.75rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: var(--accent-primary);
+        }
+
+        .tab-content {
+            padding: 2rem;
+            display: none;
+            min-height: 200px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Post Render Styling */
+        .post-display {
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            font-family: inherit;
+            white-space: pre-wrap;
+            margin-bottom: 1.5rem;
+            color: #e5e7eb;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .post-field-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .post-field-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+        }
+
+        .post-field-value {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .card-actions .btn {
+            width: auto;
+        }
+
+        /* Loading UI overlay */
+        .loading-overlay {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .spinner {
+            width: 3.5rem;
+            height: 3.5rem;
+            border: 4px solid rgba(79, 70, 229, 0.1);
+            border-top: 4px solid var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.2);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            border: 2px dashed rgba(255, 255, 255, 0.05);
+            border-radius: 1.25rem;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.7;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(6, 182, 212, 0.3);
+        }
+        /* Model Selector Pill Grid */
+        .model-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .model-pill {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 0.65rem;
+            padding: 0.6rem 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            user-select: none;
+        }
+
+        .model-pill:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(6, 182, 212, 0.4);
+        }
+
+        .model-pill.active {
+            background: rgba(79, 70, 229, 0.12);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 1px var(--accent-primary);
+        }
+
+        .model-pill-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: block;
+            line-height: 1.3;
+        }
+
+        .model-pill-badge {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 0.15rem;
+        }
+
+        .model-pill-provider {
+            display: inline-block;
+            font-size: 0.65rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 0.25rem;
+            margin-top: 0.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .provider-google { background: rgba(66,133,244,0.15); color: #93c5fd; }
+        .provider-groq   { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">Gen Academy Content Agent</div>
+        </div>
+        <div class="header-actions" id="globalDownloadContainer" style="display: none;">
+            <button class="btn btn-secondary" onclick="downloadAll('markdown')" style="width: auto;">
+                📥 Download Markdown Report
+            </button>
+            <button class="btn" onclick="downloadAll('json')" style="width: auto;">
+                💾 Download All (JSON)
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Configuration Side panel -->
+        <aside class="glass-card">
+            <h2>⚙️ Course Campaign Brief</h2>
+            
+            <div class="form-group">
+                <label for="campaignName">Campaign Name</label>
+                <input type="text" id="campaignName" value="Gen Academy Launch">
+            </div>
+
+            <div class="form-group">
+                <label for="campaignAngle">Campaign Angle</label>
+                <textarea id="campaignAngle" placeholder="Define the core value proposition..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="campaignTone">Tone of Voice</label>
+                <input type="text" id="campaignTone" placeholder="e.g. confident, plainspoken, educational, no hype">
+            </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Writer Model</label>
+                <div class="model-selector" id="modelSelector">
+                    <!-- Dynamically populated from /api/models -->
+                </div>
+                <input type="hidden" id="selectedModel" value="">
+            </div>
+
+            <div class="form-group">
+                <label>Courses to Include</label>
+                <div class="product-checkbox-list" id="productCheckboxes">
+                    <!-- Dynamic product checkboxes -->
+                </div>
+            </div>
+
+            <button class="btn" id="generateBtn" onclick="runGeneration()">
+                ✨ Generate Academy Copy
+            </button>
+        </aside>
+
+        <!-- Output Main Panel -->
+        <main>
+            <!-- System Architecture Toggle Panel -->
+            <div class="architecture-panel">
+                <div class="architecture-header" onclick="toggleArchitecture()">
+                    <span class="architecture-title">🌐 View Agent System Architecture</span>
+                    <span id="archToggleIcon" style="font-size: 1.1rem; transition: transform 0.2s;">➕</span>
+                </div>
+                <div class="architecture-body" id="architectureBody" style="display: none;">
+                    <img src="/agent_architecture.png" class="architecture-image" alt="LangGraph Architecture Diagram">
+                    <div class="architecture-caption">
+                        Figure 1: Stateful LangGraph Pipeline. Campaign State invokes parallel, independent product state graphs (Fetch Catalog -> Write Copy via Gemini -> Score Copy via Llama-3-70B Critic).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loaded Alert Banner -->
+            <div id="loadedBanner" class="alert-banner" style="display: none;">
+                <div class="alert-content">
+                    <span class="alert-icon">⚡</span>
+                    <span class="alert-text" id="loadedBannerText">Loaded pre-existing course campaign posts from disk.</span>
+                </div>
+                <button class="btn btn-secondary" onclick="dismissBanner()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; width: auto; border-radius: 0.5rem;">
+                    Dismiss
+                </button>
+            </div>
+
+            <!-- EVAL Dashboard -->
+            <div id="evalDashboard" class="eval-dashboard" style="display: none;">
+                <div class="eval-stat">
+                    <span class="eval-stat-value" id="evalAvgScore">8.5 / 10</span>
+                    <span class="eval-stat-label">Avg LLM Quality Score</span>
+                </div>
+                <div class="eval-stat">
+                    <span class="eval-stat-value" id="evalComplianceRate">100%</span>
+                    <span class="eval-stat-label">Constraint Compliance</span>
+                </div>
+                <div class="eval-stat">
+                    <span class="eval-stat-value" id="evalPassedCount">9 / 9</span>
+                    <span class="eval-stat-label">Passed Checks</span>
+                </div>
+                
+                <!-- Checks List Drawer -->
+                <div class="eval-checks-container">
+                    <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--accent-secondary); font-family: 'Outfit', sans-serif;">Automated Constraint Evaluations (EVALs)</h4>
+                    <div id="evalChecksList">
+                        <!-- Dynamic list of evaluation checks -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingState" class="loading-overlay glass-card">
+                <div class="spinner"></div>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; margin-bottom: 0.5rem;">Orchestrating Copywriting Agents...</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">This runs the LangGraph engine (Fetch → Write → Score) for each selected course.</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">🎓</div>
+                <h3 style="font-family: 'Outfit', sans-serif; margin-bottom: 0.5rem; color: var(--text-main);">No Academy Copy Generated Yet</h3>
+                <p style="max-width: 400px;">Configure your course campaign brief on the left and click Generate, or we will load the existing campaign report if available.</p>
+            </div>
+
+            <!-- Generated Results Container -->
+            <div id="resultsContainer" class="results-container" style="display: none;">
+                <!-- Product Copy Cards go here dynamically -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let campaignConfig = null;
+        let generatedPosts = null;
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', async () => {
+            await loadConfig();
+            await checkExisting();
+        });
+
+        // Toggle system architecture display
+        function toggleArchitecture() {
+            const body = document.getElementById('architectureBody');
+            const icon = document.getElementById('archToggleIcon');
+            if (body.style.display === 'none') {
+                body.style.display = 'block';
+                icon.textContent = '➖';
+            } else {
+                body.style.display = 'none';
+                icon.textContent = '➕';
+            }
+        }
+
+        // Load default config from API
+        async function loadConfig() {
+            try {
+                // Load models
+                const mRes = await fetch('/api/models');
+                const mData = await mRes.json();
+                const modelSelector = document.getElementById('modelSelector');
+                modelSelector.innerHTML = '';
+                Object.entries(mData.models).forEach(([key, model]) => {
+                    const pill = document.createElement('div');
+                    pill.className = `model-pill${key === mData.default ? ' active' : ''}`;
+                    pill.dataset.model = key;
+                    const provClass = model.provider === 'Google' ? 'provider-google' : 'provider-groq';
+                    pill.innerHTML = `
+                        <span class="model-pill-name">${model.label}</span>
+                        <span class="model-pill-badge">${model.badge}</span>
+                        <span class="model-pill-provider ${provClass}">${model.provider}</span>
+                    `;
+                    pill.onclick = () => {
+                        modelSelector.querySelectorAll('.model-pill').forEach(p => p.classList.remove('active'));
+                        pill.classList.add('active');
+                        document.getElementById('selectedModel').value = key;
+                    };
+                    if (key === mData.default) {
+                        document.getElementById('selectedModel').value = key;
+                    }
+                    modelSelector.appendChild(pill);
+                });
+
+                // Load config brief
+                const res = await fetch('/api/config');
+                const data = await res.json();
+                campaignConfig = data;
+
+                // Set input values
+                document.getElementById('campaignAngle').value = data.brief.angle;
+                document.getElementById('campaignTone').value = data.brief.tone;
+                document.getElementById('campaignName').value = data.brief.campaign || "Gen Academy Launch";
+
+                // Build product checkboxes
+                const cbList = document.getElementById('productCheckboxes');
+                cbList.innerHTML = '';
+                
+                Object.keys(data.catalog).forEach(productName => {
+                    const productInfo = data.catalog[productName];
+                    const isDefault = data.brief.products.includes(productName);
+                    
+                    const card = document.createElement('div');
+                    card.className = `product-checkbox-card ${isDefault ? 'selected' : ''}`;
+                    card.onclick = (e) => {
+                        if (e.target.tagName !== 'INPUT') {
+                            const checkbox = card.querySelector('input');
+                            checkbox.checked = !checkbox.checked;
+                            card.classList.toggle('selected', checkbox.checked);
+                        }
+                    };
+
+                    card.innerHTML = `
+                        <input type="checkbox" id="check-${productName}" value="${productName}" ${isDefault ? 'checked' : ''} onchange="this.parentElement.classList.toggle('selected', this.checked)">
+                        <div class="product-checkbox-info">
+                            <span class="product-name">${productName}</span>
+                            <span class="product-price">${productInfo.price}</span>
+                        </div>
+                    `;
+                    cbList.appendChild(card);
+                });
+            } catch (err) {
+                console.error("Failed to load config:", err);
+            }
+        }
+
+        // Check if generated file already exists on server
+        async function checkExisting() {
+            try {
+                const res = await fetch('/api/existing');
+                const data = await res.json();
+                if (data.exists) {
+                    generatedPosts = data.posts;
+                    
+                    // Update inputs to match the brief of the saved posts
+                    if (data.brief) {
+                        document.getElementById('campaignAngle').value = data.brief.angle || "";
+                        document.getElementById('campaignTone').value = data.brief.tone || "";
+                        document.getElementById('campaignName').value = data.brief.campaign || "Gen Academy Launch";
+                        
+                        // Select the appropriate checkboxes
+                        const selectedProds = data.brief.products || [];
+                        Object.keys(campaignConfig.catalog).forEach(productName => {
+                            const cb = document.getElementById(`check-${productName}`);
+                            if (cb) {
+                                cb.checked = selectedProds.includes(productName);
+                                cb.parentElement.classList.toggle('selected', cb.checked);
+                            }
+                        });
+                    }
+
+                    renderResults(data.posts);
+                    
+                    // Show EVAL dashboard if evaluation metrics exist
+                    if (data.eval) {
+                        renderEvalDashboard(data.eval);
+                    }
+                    
+                    // Show banner
+                    document.getElementById('loadedBannerText').textContent = "Loaded pre-existing course campaign from 'generated_posts.json'.";
+                    document.getElementById('loadedBanner').style.display = 'flex';
+                }
+            } catch (err) {
+                console.error("Error checking existing files:", err);
+            }
+        }
+
+        function dismissBanner() {
+            document.getElementById('loadedBanner').style.display = 'none';
+        }
+
+        // Trigger execution of the LangGraph generator
+        async function runGeneration() {
+            const angle = document.getElementById('campaignAngle').value;
+            const tone = document.getElementById('campaignTone').value;
+            const campaign = document.getElementById('campaignName').value;
+            const writer_model = document.getElementById('selectedModel').value;
+            
+            // Get selected products
+            const checkboxes = document.querySelectorAll('#productCheckboxes input[type="checkbox"]:checked');
+            const products = Array.from(checkboxes).map(cb => cb.value);
+
+            if (products.length === 0) {
+                alert("Please select at least one course to generate copy for.");
+                return;
+            }
+
+            // UI states
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.getElementById('evalDashboard').style.display = 'none';
+            document.getElementById('loadingState').style.display = 'flex';
+            document.getElementById('generateBtn').disabled = true;
+            document.getElementById('loadedBanner').style.display = 'none';
+            document.getElementById('globalDownloadContainer').style.display = 'none';
+
+            try {
+                const res = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ angle, tone, campaign, products, writer_model })
+                });
+
+                const data = await res.json();
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                generatedPosts = data.posts;
+                renderResults(data.posts);
+                
+                if (data.eval) {
+                    renderEvalDashboard(data.eval);
+                }
+            } catch (err) {
+                const isApiError = err.message.includes('503') || err.message.includes('UNAVAILABLE') || err.message.includes('Server') || err.message.includes('unavailable');
+                const msg = isApiError
+                    ? 'The Gemini API is currently experiencing high demand (503). The agent is retrying automatically — please wait up to 60 seconds, then try clicking Generate again.'
+                    : 'Generation failed: ' + err.message;
+                showErrorBanner(msg);
+                document.getElementById('emptyState').style.display = 'flex';
+            } finally {
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('generateBtn').disabled = false;
+            }
+        }
+
+        function showErrorBanner(msg) {
+            let banner = document.getElementById('errorBanner');
+            if (!banner) {
+                banner = document.createElement('div');
+                banner.id = 'errorBanner';
+                banner.style.cssText = `
+                    background: rgba(239,68,68,0.1);
+                    border: 1px solid #ef4444;
+                    border-radius: 0.75rem;
+                    padding: 1rem 1.25rem;
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 0.75rem;
+                    margin-bottom: 1.5rem;
+                    animation: fadeIn 0.3s ease;
+                `;
+                document.querySelector('main').prepend(banner);
+            }
+            banner.style.display = 'flex';
+            banner.innerHTML = `
+                <span style="font-size:1.25rem;">⚠️</span>
+                <div>
+                    <div style="font-weight:600; color:#fca5a5; margin-bottom:0.25rem;">Generation Error</div>
+                    <div style="font-size:0.9rem; color:#f3f4f6;">${msg}</div>
+                    <button onclick="document.getElementById('errorBanner').style.display='none'" style="margin-top:0.5rem; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:0.5rem; color:white; padding:0.25rem 0.75rem; cursor:pointer; font-size:0.8rem;">Dismiss</button>
+                </div>
+            `;
+        }
+
+        // Render EVAL metrics
+        function renderEvalDashboard(evaluation) {
+            const dashboard = document.getElementById('evalDashboard');
+            dashboard.style.display = 'grid';
+
+            document.getElementById('evalAvgScore').textContent = `${evaluation.metrics.average_score} / 10`;
+            document.getElementById('evalComplianceRate').textContent = `${evaluation.metrics.overall_compliance_rate}%`;
+            document.getElementById('evalPassedCount').textContent = `${evaluation.metrics.passed_checks} / ${evaluation.metrics.total_checks}`;
+
+            // Render detailed check lines
+            const listContainer = document.getElementById('evalChecksList');
+            listContainer.innerHTML = '';
+
+            Object.keys(evaluation.products).forEach(productName => {
+                const prodEval = evaluation.products[productName];
+                
+                // Add header for product section
+                const header = document.createElement('div');
+                header.style.fontSize = '0.85rem';
+                header.style.fontWeight = '700';
+                header.style.marginTop = '0.75rem';
+                header.style.marginBottom = '0.25rem';
+                header.style.color = '#c7d2fe';
+                header.textContent = productName;
+                listContainer.appendChild(header);
+
+                prodEval.checks.forEach(check => {
+                    const row = document.createElement('div');
+                    row.className = 'eval-check-item';
+                    row.innerHTML = `
+                        <div style="display: flex; flex-direction: column;">
+                            <span style="font-weight: 500;">${check.name}</span>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">${check.message}</span>
+                        </div>
+                        <span class="eval-check-status ${check.passed ? 'status-passed' : 'status-failed'}">
+                            ${check.passed ? 'PASSED' : 'FAILED'}
+                        </span>
+                    `;
+                    listContainer.appendChild(row);
+                });
+            });
+        }
+
+        // Render generation results onto the UI
+        function renderResults(posts) {
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = '';
+
+            if (!posts || Object.keys(posts).length === 0) {
+                document.getElementById('emptyState').style.display = 'flex';
+                container.style.display = 'none';
+                document.getElementById('globalDownloadContainer').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('emptyState').style.display = 'none';
+            container.style.display = 'flex';
+            document.getElementById('globalDownloadContainer').style.display = 'flex';
+
+            Object.keys(posts).forEach((productName, prodIdx) => {
+                const productData = posts[productName];
+                const draft = productData.draft;
+                const review = productData.review;
+
+                const card = document.createElement('div');
+                card.className = 'product-results-card';
+                card.id = `product-card-${prodIdx}`;
+
+                // Create header with score & concern
+                let concernHtml = '';
+                if (review && review.concern) {
+                    concernHtml = `<div class="concern-text">⚠️ <strong>Reviewer Concern:</strong> ${review.concern}</div>`;
+                }
+
+                const score = (review && review.score) ? `${review.score}/10` : 'N/A';
+
+                card.innerHTML = `
+                    <div class="product-results-header">
+                        <div class="product-title-wrapper">
+                            <span class="product-result-title">${productName}</span>
+                            <span class="score-badge">Score: ${score}</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="downloadProductCopy('${productName}')" style="width: auto; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                            📥 Download Course copy
+                        </button>
+                    </div>
+                    <div style="padding: 1rem 2rem 0 2rem;">
+                        ${concernHtml}
+                    </div>
+                    
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchTab(this, 'linkedin-${prodIdx}')">LinkedIn Post</button>
+                        <button class="tab-btn" onclick="switchTab(this, 'email-${prodIdx}')">Email Draft</button>
+                        <button class="tab-btn" onclick="switchTab(this, 'blog-${prodIdx}')">Blog Outline</button>
+                        <button class="tab-btn" onclick="switchTab(this, 'ad-${prodIdx}')">Ad Copy</button>
+                    </div>
+
+                    <!-- Tab Contents -->
+                    <div class="tab-content active" id="linkedin-${prodIdx}">
+                        <div class="post-display" id="content-linkedin-${prodIdx}">${draft.linkedin_post}</div>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="copyToClipboard('content-linkedin-${prodIdx}')">📋 Copy Content</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="email-${prodIdx}">
+                        <div class="post-display" id="content-email-${prodIdx}"><div class="post-field-group"><div class="post-field-label">Subject:</div><div class="post-field-value" id="email-subject-${prodIdx}">${draft.email.subject}</div></div><div class="post-field-group"><div class="post-field-label">Preview Text:</div><div class="post-field-value" id="email-preview-${prodIdx}">${draft.email.preview}</div></div><div class="post-field-group"><div class="post-field-label">Body:</div><div class="post-field-value" id="email-body-${prodIdx}">${draft.email.body}</div></div></div>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="copyEmailDraft(${prodIdx})">📋 Copy Body</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="blog-${prodIdx}">
+                        <div class="post-display" id="content-blog-${prodIdx}"><div class="post-field-group"><div class="post-field-label">Title:</div><div class="post-field-value" style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem;">${draft.blog_post.title}</div></div><div class="post-field-group"><div class="post-field-label">Intro Paragraph:</div><div class="post-field-value" style="margin-bottom: 1rem;">${draft.blog_post.intro}</div></div><div class="post-field-group"><div class="post-field-label">Outline Points:</div><div class="post-field-value"><ul style="padding-left: 1.25rem;">${draft.blog_post.outline.map(pt => `<li style="margin-bottom: 0.4rem;">${pt}</li>`).join('')}</ul></div></div></div>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="copyToClipboard('content-blog-${prodIdx}')">📋 Copy Content</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="ad-${prodIdx}">
+                        <div class="post-display" id="content-ad-${prodIdx}"><div class="post-field-group"><div class="post-field-label">Headline:</div><div class="post-field-value" style="font-weight: 600;">${draft.ad_copy.headline}</div></div><div class="post-field-group"><div class="post-field-label">Description:</div><div class="post-field-value">${draft.ad_copy.description}</div></div><div class="post-field-group"><div class="post-field-label">Call To Action (CTA):</div><div class="post-field-value" style="color: var(--accent-secondary); font-weight: 700;">${draft.ad_copy.cta}</div></div></div>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" onclick="copyToClipboard('content-ad-${prodIdx}')">📋 Copy Content</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Tab switcher
+        function switchTab(btn, contentId) {
+            const card = btn.closest('.product-results-card');
+            
+            // Deactivate all tab buttons and content in this card
+            card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            // Activate select
+            btn.classList.add('active');
+            card.querySelector(`#${contentId}`).classList.add('active');
+        }
+
+        // Copy plain text
+        function copyToClipboard(elementId) {
+            const el = document.getElementById(elementId);
+            const text = el.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Copied to clipboard!");
+            }).catch(err => {
+                alert("Failed to copy: " + err);
+            });
+        }
+
+        function copyEmailDraft(idx) {
+            const bodyText = document.getElementById(`email-body-${idx}`).innerText;
+            navigator.clipboard.writeText(bodyText).then(() => {
+                alert("Email body copied to clipboard!");
+            });
+        }
+
+        // Generate and download content as files
+        function downloadProductCopy(productName) {
+            if (!generatedPosts || !generatedPosts[productName]) return;
+            const data = generatedPosts[productName];
+            const draft = data.draft;
+            const review = data.review;
+
+            const mdContent = `# Course Campaign Copy: ${productName}
+Generated for campaign settings.
+Score: ${review ? review.score : 'N/A'}/10
+Concern: ${review ? review.concern : 'None'}
+
+---
+
+## LinkedIn Post
+${draft.linkedin_post}
+
+---
+
+## Email Campaign
+- **Subject:** ${draft.email.subject}
+- **Preview:** ${draft.email.preview}
+
+### Body
+${draft.email.body}
+
+---
+
+## Blog Post
+### Title: ${draft.blog_post.title}
+*${draft.blog_post.intro}*
+
+### Outline
+${draft.blog_post.outline.map(pt => `- ${pt}`).join('\n')}
+
+---
+
+## Ad Copy
+- **Headline:** ${draft.ad_copy.headline}
+- **Description:** ${draft.ad_copy.description}
+- **CTA:** ${draft.ad_copy.cta}
+`;
+
+            const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${productName.toLowerCase().replace(/\s+/g, '_')}_course_copy.md`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadAll(format) {
+            if (!generatedPosts) return;
+
+            const campaign = document.getElementById('campaignName').value;
+            const angle = document.getElementById('campaignAngle').value;
+            const tone = document.getElementById('campaignTone').value;
+
+            if (format === 'json') {
+                const jsonContent = JSON.stringify({
+                    brief: { campaign, angle, tone },
+                    results: generatedPosts
+                }, null, 2);
+
+                const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `campaign_posts_${campaign.toLowerCase().replace(/\s+/g, '_')}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } else if (format === 'markdown') {
+                let mdContent = `# ACADEMY CAMPAIGN REPORT: ${campaign.toUpperCase()}
+**Angle:** ${angle}
+**Tone:** ${tone}
+
+================================================================================
+\n`;
+
+                Object.keys(generatedPosts).forEach(productName => {
+                    const data = generatedPosts[productName];
+                    const draft = data.draft;
+                    const review = data.review;
+
+                    mdContent += `## COURSE: ${productName}
+**Score:** ${review ? review.score : 'N/A'}/10
+**Reviewer Concern:** ${review ? review.concern : 'None'}
+
+### LinkedIn Post
+${draft.linkedin_post}
+
+### Email Campaign
+- **Subject:** ${draft.email.subject}
+- **Preview:** ${draft.email.preview}
+
+${draft.email.body}
+
+### Blog Post Outline
+- **Title:** ${draft.blog_post.title}
+- **Intro:** ${draft.blog_post.intro}
+- **Outline:**
+${draft.blog_post.outline.map(pt => `  - ${pt}`).join('\n')}
+
+### Ad Copy
+- **Headline:** ${draft.ad_copy.headline}
+- **Description:** ${draft.ad_copy.description}
+- **CTA:** ${draft.ad_copy.cta}
+
+================================================================================
+\n`;
+                });
+
+                const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `academy_campaign_report_${campaign.toLowerCase().replace(/\s+/g, '_')}.md`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+        }
+    </script>
+</body>
+</html>
