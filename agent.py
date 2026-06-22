@@ -51,17 +51,17 @@ CATALOG = {
 # AVAILABLE WRITER MODELS — user can select via UI
 # ============================================================
 WRITER_MODELS = {
-    "gemini-2.0-flash": {
-        "label": "Gemini 2.0 Flash",
-        "provider": "Google",
-        "badge": "⚡ Fast",
-        "factory": lambda: ChatGoogleGenerativeAI(model="gemini-2.0-flash", temperature=0.7),
-    },
     "gemini-2.5-flash": {
         "label": "Gemini 2.5 Flash",
         "provider": "Google",
         "badge": "🧠 Smart",
         "factory": lambda: ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.7),
+    },
+    "gemini-flash-latest": {
+        "label": "Gemini Flash Latest",
+        "provider": "Google",
+        "badge": "⚡ Fast",
+        "factory": lambda: ChatGoogleGenerativeAI(model="gemini-flash-latest", temperature=0.7),
     },
     "llama-3.3-70b-versatile": {
         "label": "Llama 3.3 70B",
@@ -69,17 +69,11 @@ WRITER_MODELS = {
         "badge": "🦙 Reliable",
         "factory": lambda: ChatGroq(model="llama-3.3-70b-versatile", temperature=0.7),
     },
-    "llama3-8b-8192": {
-        "label": "Llama 3 8B",
+    "llama-3.1-8b-instant": {
+        "label": "Llama 3.1 8B",
         "provider": "Groq",
         "badge": "🚀 Fastest",
-        "factory": lambda: ChatGroq(model="llama3-8b-8192", temperature=0.7),
-    },
-    "mixtral-8x7b-32768": {
-        "label": "Mixtral 8x7B",
-        "provider": "Groq",
-        "badge": "🎯 Balanced",
-        "factory": lambda: ChatGroq(model="mixtral-8x7b-32768", temperature=0.7),
+        "factory": lambda: ChatGroq(model="llama-3.1-8b-instant", temperature=0.7),
     },
 }
 
